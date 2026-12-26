@@ -2,8 +2,11 @@ package il.ac.tau.cs.software1.core;
 
 import il.ac.tau.cs.software1.components.*;
 import il.ac.tau.cs.software1.framework.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class GameObject {
+	private List<IComponent> components = new ArrayList<>();
 
 	// Every game object has a transform and a velocity, so these two components have fields
 	// (and getters) of their own. All the other components are optional: they are added
@@ -18,6 +21,7 @@ public abstract class GameObject {
 	public GameObject() {
 		addComponent(transformComponent);
 		addComponent(velocityComponent);
+		
 	}
 
 	public abstract void update();
@@ -31,13 +35,17 @@ public abstract class GameObject {
 
 	// Adds the given component to this object
 	public void addComponent(IComponent component) {
-		// TODO (Question 11): implement
+		components.add(component);
 	}
 
 	// Returns the first component of this object (in the order in which the components were
 	// added) that is an instance of the given type, or null if there is no such component
 	public <T extends IComponent> T getComponent(Class<T> type) {
-		// TODO (Question 11): implement
+		for (IComponent component : components) {
+        if (type.isInstance(component)) {
+            return type.cast(component);
+        }
+   	 }
 		return null;
 	}
 

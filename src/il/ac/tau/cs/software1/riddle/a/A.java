@@ -13,6 +13,8 @@ public class A {
 
 	public void printA() {
 		System.out.println("A1");
+		int n = this.b.getIPlus() - 1;
+		System.out.println(n);
 		System.out.println("A2");
 	}
 }
